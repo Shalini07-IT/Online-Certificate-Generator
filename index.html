@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CertForge — Professional Certificate Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-mark">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 16 L14 22 L24 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5B4FE8"/>
+              <stop offset="1" stop-color="#D4AF37"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">CertForge</span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-tab="builder">Builder</button>
+        <button class="nav-btn" data-tab="gallery">Gallery</button>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark">
+          <span class="theme-icon sun">☀️</span>
+          <span class="theme-icon moon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN APP ===== -->
+  <main class="app-main">
+
+    <!-- ========== BUILDER TAB ========== -->
+    <section class="tab-panel active" id="tab-builder">
+      <div class="builder-layout">
+
+        <!-- LEFT: Controls -->
+        <aside class="controls-panel glass-card">
+          <div class="panel-scroll">
+
+            <!-- Template Picker -->
+            <div class="section-block">
+              <h3 class="section-title"><span class="title-dot"></span>Template</h3>
+              <div class="template-grid" id="templateGrid">
+                <button class="tpl-btn active" data-tpl="corporate" title="Corporate">
+                  <div class="tpl-preview tpl-corporate"><span>Corp</span></div>
+                  <span class="tpl-label">Corporate</span>
+                </button>
+                <button class="tpl-btn" data-tpl="academic" title="Academic">
+                  <div class="tpl-preview tpl-academic"><span>Acad</span></div>
+                  <span class="tpl-label">Academic</span>
+                </button>
+                <button class="tpl-btn" data-tpl="luxury" title="Luxury Gold">
+                  <div class="tpl-preview tpl-luxury"><span>Luxe</span></div>
+                  <span class="tpl-label">Luxury Gold</span>
+                </button>
+                <button class="tpl-btn" data-tpl="creative" title="Modern Creative">
+                  <div class="tpl-preview tpl-creative"><span>Cre8</span></div>
+                  <span class="tpl-label">Creative</span>
+                </button>
+                <button class="tpl-btn" data-tpl="tech" title="Technology">
+                  <div class="tpl-preview tpl-tech"><span>Tech</span></div>
+                  <span class="tpl-label">Technology</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="section-divider"></div>
+
+            <!-- Certificate Details -->
+            <div class="section-block">
+              <h3 class="section-title"><span class="title-dot"></span>Certificate Details</h3>
+
+              <div class="form-group">
+                <label class="form-label">Recipient Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="recipientName" placeholder="e.g. Alexandra Johnson" maxlength="60" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Course / Achievement Title <span class="required">*</span></label>
+                <input class="form-input" type="text" id="courseTitle" placeholder="e.g. Advanced Web Development" maxlength="80" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Organization Name</label>
+                <input class="form-input" type="text" id="orgName" placeholder="e.g. TechLearn Institute" maxlength="60" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Issue Date</label>
+                  <input class="form-input" type="date" id="issueDate" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Completion Date</label>
+                  <input class="form-input" type="date" id="completionDate" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Instructor Name</label>
+                  <input class="form-input" type="text" id="instructorName" placeholder="Dr. Sarah Chen" maxlength="50" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Certificate ID</label>
+                  <input class="form-input" type="text" id="certId" placeholder="CERT-2024-001" maxlength="30" />
+                  <button class="gen-id-btn" id="genIdBtn" title="Generate random ID">⚡ Auto</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Description / Message</label>
+                <textarea class="form-input form-textarea" id="description" rows="3" placeholder="This certificate is awarded in recognition of..." maxlength="250"></textarea>
+                <span class="char-count" id="charCount">0/250</span>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Customization -->
+            <div class="section-block">
+              <h3 class="section-title"><span class="title-dot"></span>Customization</h3>
+
+              <div class="form-group">
+                <label class="form-label">Font Style</label>
+                <select class="form-input" id="fontStyle">
+                  <option value="georgia">Classic Serif (Georgia)</option>
+                  <option value="palatino">Palatino Elegant</option>
+                  <option value="garamond">Garamond Refined</option>
+                  <option value="times">Times New Roman</option>
+                  <option value="trebuchet">Trebuchet Modern</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Accent Color</label>
+                  <div class="color-wrap">
+                    <input class="form-input color-input" type="color" id="accentColor" value="#5B4FE8" />
+                    <span class="color-label" id="accentHex">#5B4FE8</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Secondary Color</label>
+                  <div class="color-wrap">
+                    <input class="form-input color-input" type="color" id="secondaryColor" value="#D4AF37" />
+                    <span class="color-label" id="secondaryHex">#D4AF37</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Border Style</label>
+                <div class="border-opts" id="borderOpts">
+                  <button class="border-btn active" data-border="double">Double</button>
+                  <button class="border-btn" data-border="ornate">Ornate</button>
+                  <button class="border-btn" data-border="minimal">Minimal</button>
+                  <button class="border-btn" data-border="none">None</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label toggle-label">
+                    <span>Show Seal</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="showSeal" checked />
+                      <span class="toggle-track"></span>
+                    </label>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label class="form-label toggle-label">
+                    <span>Show Signature</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="showSignature" checked />
+                      <span class="toggle-track"></span>
+                    </label>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label toggle-label">
+                  <span>Background Pattern</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="showBgPattern" checked />
+                    <span class="toggle-track"></span>
+                  </label>
+                </label>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- File Uploads -->
+            <div class="section-block">
+              <h3 class="section-title"><span class="title-dot"></span>Images</h3>
+
+              <div class="form-group">
+                <label class="form-label">Logo Image</label>
+                <div class="drop-zone" id="logoDropZone">
+                  <div class="drop-inner">
+                    <span class="drop-icon">🖼️</span>
+                    <span class="drop-text">Drop logo here or <strong>click to browse</strong></span>
+                    <span class="drop-sub">PNG, JPG, SVG · Max 2MB</span>
+                  </div>
+                  <input type="file" class="drop-input" id="logoInput" accept="image/*" />
+                  <div class="drop-preview" id="logoPreview" hidden>
+                    <img id="logoImg" alt="Logo preview" />
+                    <button class="drop-remove" id="removeLogo">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Signature Image</label>
+                <div class="drop-zone" id="sigDropZone">
+                  <div class="drop-inner">
+                    <span class="drop-icon">✍️</span>
+                    <span class="drop-text">Drop signature or <strong>click to browse</strong></span>
+                    <span class="drop-sub">PNG, JPG · Max 1MB · transparent bg preferred</span>
+                  </div>
+                  <input type="file" class="drop-input" id="sigInput" accept="image/*" />
+                  <div class="drop-preview" id="sigPreview" hidden>
+                    <img id="sigImg" alt="Signature preview" />
+                    <button class="drop-remove" id="removeSig">✕</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Actions -->
+            <div class="section-block actions-block">
+              <button class="action-btn primary ripple" id="saveCertBtn">
+                <span class="btn-icon">💾</span> Save to Gallery
+              </button>
+              <button class="action-btn secondary ripple" id="downloadPdfBtn">
+                <span class="btn-icon">📄</span> Download PDF
+              </button>
+              <button class="action-btn secondary ripple" id="downloadPngBtn">
+                <span class="btn-icon">🖼️</span> Download PNG
+              </button>
+              <button class="action-btn ghost ripple" id="resetBtn">
+                <span class="btn-icon">🔄</span> Reset
+              </button>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- RIGHT: Live Preview -->
+        <div class="preview-panel">
+          <div class="preview-header">
+            <span class="preview-label">Live Preview</span>
+            <span class="preview-badge" id="autoSaveBadge">Auto-saved ✓</span>
+          </div>
+
+          <div class="preview-wrapper" id="previewWrapper">
+            <div class="cert-canvas" id="certCanvas">
+              <!-- Certificate rendered dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <span class="preview-hint">📐 A4 Landscape · 297 × 210 mm</span>
+            <div class="zoom-controls">
+              <button class="zoom-btn" id="zoomOut">−</button>
+              <span id="zoomLabel">100%</span>
+              <button class="zoom-btn" id="zoomIn">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== GALLERY TAB ========== -->
+    <section class="tab-panel" id="tab-gallery">
+      <div class="gallery-header">
+        <div>
+          <h2 class="gallery-title">Certificate Gallery</h2>
+          <p class="gallery-sub">Your saved certificates, stored locally in the browser.</p>
+        </div>
+        <button class="action-btn ghost ripple" id="clearGalleryBtn">🗑 Clear All</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="gallery-empty" id="galleryEmpty">
+        <div class="empty-icon">🏆</div>
+        <p>No certificates saved yet.</p>
+        <p class="empty-sub">Create one in the Builder and click <strong>Save to Gallery</strong>.</p>
+        <button class="action-btn primary ripple" data-tab="builder">Open Builder</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Print overlay -->
+  <div id="printFrame" class="print-frame" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
